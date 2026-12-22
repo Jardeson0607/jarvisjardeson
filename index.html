@@ -150,14 +150,14 @@
         <button
           onclick="refreshAllData()"
           class="p-2 rounded text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors"
-          title="Atualizar"
+          title="Atualizar dados"
         >
           <i id="refresh-icon-mobile" data-lucide="refresh-cw" class="h-4 w-4"></i>
         </button>
       </div>
     </div>
 
-    <div class="px-4 pb-2.5 flex gap-2">
+    <nav class="px-4 pb-2.5 flex items-center gap-2">
       <button
         id="nav-contas-mobile"
         onclick="switchView('contas')"
@@ -172,20 +172,20 @@
       >
         Sites
       </button>
-    </div>
+    </nav>
   </header>
 
-  <!-- Main Workspace -->
+  <!-- Main Content -->
   <main class="flex-1 min-w-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
 
-      <!-- Inline Error Banner -->
+      <!-- Connection Error Banner -->
       <div id="error-banner" class="hidden rounded-lg border border-red-900/60 bg-red-950/30 px-4 py-3 text-xs text-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-start gap-2.5">
           <i data-lucide="alert-circle" class="h-4 w-4 text-red-400 shrink-0 mt-0.5"></i>
           <div>
-            <p class="font-medium text-red-200" id="error-banner-title">Erro de conexão com o banco de dados</p>
-            <p class="text-red-300/80 mt-0.5" id="error-banner-detail"></p>
+            <p class="font-medium text-red-200">Não foi possível conectar ao Supabase</p>
+            <p id="error-banner-detail" class="text-red-300/80 mt-0.5">Verifique se as tabelas "sites" e "contas" existem no Supabase.</p>
           </div>
         </div>
         <button
@@ -727,20 +727,24 @@
       const bannerDetail = document.getElementById('error-banner-detail');
 
       if (ok) {
-        dDot.className = 'h-2 w-2 rounded-full bg-emerald-500 shrink-0';
-        mDot.className = 'h-2 w-2 rounded-full bg-emerald-500 shrink-0';
-        dText.textContent = 'Conectado';
-        mText.textContent = 'Conectado';
-        dText.className = 'text-xs text-zinc-400 truncate';
-        banner.classList.add('hidden');
+        if (dDot) dDot.className = 'h-2 w-2 rounded-full bg-emerald-500 shrink-0';
+        if (mDot) mDot.className = 'h-2 w-2 rounded-full bg-emerald-500 shrink-0';
+        if (dText) {
+          dText.textContent = 'Conectado';
+          dText.className = 'text-xs text-zinc-400 truncate';
+        }
+        if (mText) mText.textContent = 'Conectado';
+        if (banner) banner.classList.add('hidden');
       } else {
-        dDot.className = 'h-2 w-2 rounded-full bg-red-500 shrink-0';
-        mDot.className = 'h-2 w-2 rounded-full bg-red-500 shrink-0';
-        dText.textContent = 'Erro de conexão';
-        mText.textContent = 'Erro';
-        dText.className = 'text-xs text-red-400 truncate';
-        bannerDetail.textContent = detail || 'Verifique se as tabelas "sites" e "contas" existem no Supabase.';
-        banner.classList.remove('hidden');
+        if (dDot) dDot.className = 'h-2 w-2 rounded-full bg-red-500 shrink-0';
+        if (mDot) mDot.className = 'h-2 w-2 rounded-full bg-red-500 shrink-0';
+        if (dText) {
+          dText.textContent = 'Erro de conexão';
+          dText.className = 'text-xs text-red-400 truncate';
+        }
+        if (mText) mText.textContent = 'Erro';
+        if (bannerDetail) bannerDetail.textContent = detail || 'Verifique se as tabelas "sites" e "contas" existem no Supabase.';
+        if (banner) banner.classList.remove('hidden');
       }
     }
 
@@ -1064,8 +1068,8 @@
         title: markingAsPaid ? 'Marcar conta como Paga' : 'Reverter para Pendente',
         target: `${siteName} • ${conta.nome_titular} (${conta.login})`,
         message: markingAsPaid
-          ? `Confirmar que o Marcos pagou o valor de ${formatBRL(conta.valor_depositado)} referente a esta conta?`
-          : 'A conta voltará para o status Pendente e entrará novamente no resumo de cobrança.',
+          ? 'Confirmar que esta conta foi paga pelo Marcos?'
+          : 'A conta voltará para o status Pendente e entrará novamente no resumo de pendências.',
         confirmLabel: markingAsPaid ? 'Confirmar pagamento' : 'Reverter para pendente',
         variant: markingAsPaid ? 'success' : 'warning',
         icon: markingAsPaid ? 'check-circle-2' : 'rotate-ccw',
@@ -1224,10 +1228,9 @@
       }
 
       const today = new Date().toLocaleDateString('pt-BR');
-      const totalVal = pending.reduce((sum, c) => sum + (Number(c.valor_depositado) || 0), 0);
 
       const lines = [
-        `*FECHAMENTO PENDENTE - MARCOS*`,
+        `*CONTAS PENDENTES - MARCOS*`,
         `📅 Data: ${today}`,
         `━━━━━━━━━━━━━━━━━━━━`,
         ``
@@ -1237,14 +1240,13 @@
         lines.push(`*${idx + 1}. [${getSiteName(c.site_id)}]*`);
         lines.push(`• Titular: ${c.nome_titular}`);
         lines.push(`• Login: ${c.login}`);
-        lines.push(`• Valor: ${formatBRL(c.valor_depositado)}`);
+        lines.push(`• Depositado: ${formatBRL(c.valor_depositado)}`);
         lines.push(`• Status: Pendente${c.encerrada ? ' (Encerrada)' : ''}`);
         lines.push(``);
       });
 
       lines.push(`━━━━━━━━━━━━━━━━━━━━`);
       lines.push(`📌 *Total de contas pendentes:* ${pending.length}`);
-      lines.push(`💰 *Valor total pendente:* ${formatBRL(totalVal)}`);
 
       copyText(lines.join('\n'), `Resumo com ${pending.length} pendente(s) copiado`);
     }
@@ -1261,22 +1263,19 @@
     }
 
     function renderKPIs() {
-      const pagasList = contas.filter(c => c.pago);
-      const pendList = contas.filter(c => !c.pago);
-      const encerradasList = contas.filter(c => c.encerrada);
-      const ativasCount = contas.length - encerradasList.length;
+      const pagasCount = contas.filter(c => c.pago).length;
+      const pendCount = contas.filter(c => !c.pago).length;
+      const encerradasCount = contas.filter(c => c.encerrada).length;
+      const ativasCount = contas.length - encerradasCount;
 
-      const pagasVal = pagasList.reduce((s, c) => s + (Number(c.valor_depositado) || 0), 0);
-      const pendVal = pendList.reduce((s, c) => s + (Number(c.valor_depositado) || 0), 0);
+      const pluralConta = (n) => `${n} ${n === 1 ? 'conta' : 'contas'}`;
 
       document.getElementById('sidebar-count-contas').textContent = contas.length;
       document.getElementById('sidebar-count-sites').textContent = sites.length;
 
-      document.getElementById('kpi-pendentes-count').textContent = pendList.length;
-      document.getElementById('kpi-pendentes-valor').textContent = formatBRL(pendVal);
-      document.getElementById('kpi-pagas-count').textContent = pagasList.length;
-      document.getElementById('kpi-pagas-valor').textContent = formatBRL(pagasVal);
-      document.getElementById('kpi-encerradas-count').textContent = encerradasList.length;
+      document.getElementById('kpi-pendentes-count').textContent = pluralConta(pendCount);
+      document.getElementById('kpi-pagas-count').textContent = pluralConta(pagasCount);
+      document.getElementById('kpi-encerradas-count').textContent = pluralConta(encerradasCount);
       document.getElementById('kpi-ativas-sub').textContent = `${ativasCount} ${ativasCount === 1 ? 'ativa' : 'ativas'}`;
     }
 
