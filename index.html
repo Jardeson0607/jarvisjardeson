@@ -290,6 +290,14 @@
           </div>
           <div class="flex items-center gap-2 w-full sm:w-auto">
             <button
+              onclick="generateDailyReportImage()"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-md border border-[#27272A] bg-[#111113] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800 hover:text-white transition-colors"
+              title="Gerar imagem do relatório diário"
+            >
+              <i data-lucide="image-down" class="h-3.5 w-3.5"></i>
+              Relatório
+            </button>
+            <button
               onclick="copyPendingSummary()"
               class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-md border border-[#27272A] bg-[#111113] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800 hover:text-white transition-colors"
               title="Copiar resumo somente das contas pendentes"
@@ -1438,6 +1446,181 @@
       copyText(lines.join('\n'), `Resumo com ${pending.length} pendente(s) copiado`);
     }
 
+    function generateDailyReportImage() {
+      const targetContas = contas.filter(c => {
+        const res = getSaquesResumo(c.id);
+        return !c.encerrada || res.comissaoDevida > 0 || res.comissaoPaga > 0;
+      });
+      const pendentesCount = contas.filter(c => !c.pago).length;
+      const pagasCount = contas.filter(c => c.pago).length;
+      const ativasCount = contas.filter(c => !c.encerrada).length;
+
+      let totalComissaoDevida = 0;
+      let totalComissaoPaga = 0;
+      targetContas.forEach(c => {
+        const res = getSaquesResumo(c.id);
+        totalComissaoDevida += res.comissaoDevida;
+        totalComissaoPaga += res.comissaoPaga;
+      });
+
+      const width = 940;
+      const rowHeight = 58;
+      const headerHeight = 165;
+      const tableHeaderHeight = 36;
+      const footerHeight = 64;
+      const rowsCount = Math.max(1, targetContas.length);
+      const height = headerHeight + tableHeaderHeight + (rowsCount * rowHeight) + footerHeight;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#09090B';
+      ctx.fillRect(0, 0, width, height);
+
+      // Top Header Card
+      ctx.fillStyle = '#111113';
+      ctx.strokeStyle = '#27272A';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(28, 24, width - 56, 118, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      // Brand Badge
+      ctx.fillStyle = '#F4F4F5';
+      ctx.beginPath();
+      ctx.roundRect(48, 44, 34, 34, 8);
+      ctx.fill();
+      ctx.fillStyle = '#09090B';
+      ctx.font = 'bold 18px Inter, system-ui, sans-serif';
+      ctx.fillText('J', 60, 67);
+
+      // Title
+      ctx.fillStyle = '#F4F4F5';
+      ctx.font = 'bold 18px Inter, system-ui, sans-serif';
+      ctx.fillText('Jarvis — Relatório Diário', 94, 60);
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR');
+      const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      ctx.fillStyle = '#71717A';
+      ctx.font = '12px Inter, system-ui, sans-serif';
+      ctx.fillText(`Gerado em ${dateStr} às ${timeStr}`, 94, 78);
+
+      // KPIs inside Header (now includes COMISSÃO PAGA)
+      const kpis = [
+        { label: 'ATIVAS', value: String(ativasCount), color: '#F4F4F5' },
+        { label: 'PENDENTES', value: String(pendentesCount), color: '#F59E0B' },
+        { label: 'PAGAS', value: String(pagasCount), color: '#10B981' },
+        { label: 'COMISSÃO PAGA', value: formatBRL(totalComissaoPaga), color: '#10B981' },
+        { label: 'COMISSÃO EM ABERTO', value: formatBRL(totalComissaoDevida), color: totalComissaoDevida > 0 ? '#F59E0B' : '#10B981' }
+      ];
+      kpis.forEach((k, idx) => {
+        const x = 48 + (idx * 172);
+        ctx.fillStyle = '#71717A';
+        ctx.font = 'bold 10px Inter, system-ui, sans-serif';
+        ctx.fillText(k.label, x, 108);
+        ctx.fillStyle = k.color;
+        ctx.font = 'bold 16px Inter, system-ui, sans-serif';
+        ctx.fillText(k.value, x, 128);
+      });
+
+      // Table Header
+      const tableY = headerHeight;
+      ctx.fillStyle = '#141417';
+      ctx.fillRect(28, tableY, width - 56, tableHeaderHeight);
+      ctx.strokeStyle = '#27272A';
+      ctx.strokeRect(28, tableY, width - 56, tableHeaderHeight);
+
+      ctx.fillStyle = '#71717A';
+      ctx.font = 'bold 11px Inter, system-ui, sans-serif';
+      ctx.fillText('SITE', 44, tableY + 22);
+      ctx.fillText('TITULAR / LOGIN', 155, tableY + 22);
+      ctx.fillText('STATUS', 495, tableY + 22);
+      ctx.fillText('SACADO', 610, tableY + 22);
+      ctx.fillText('COMISSÃO (PAGO / DEVE)', 725, tableY + 22);
+
+      // Rows
+      let y = tableY + tableHeaderHeight;
+      if (targetContas.length === 0) {
+        ctx.fillStyle = '#111113';
+        ctx.fillRect(28, y, width - 56, rowHeight);
+        ctx.strokeStyle = '#27272A';
+        ctx.strokeRect(28, y, width - 56, rowHeight);
+        ctx.fillStyle = '#71717A';
+        ctx.font = '13px Inter, system-ui, sans-serif';
+        ctx.fillText('Nenhuma conta ativa ou com comissão pendente.', 44, y + 34);
+      } else {
+        targetContas.forEach((c, idx) => {
+          const { total, comissaoPaga, comissaoDevida } = getSaquesResumo(c.id);
+          ctx.fillStyle = idx % 2 === 0 ? '#111113' : '#0E0E10';
+          ctx.fillRect(28, y, width - 56, rowHeight);
+          ctx.strokeStyle = '#27272A';
+          ctx.strokeRect(28, y, width - 56, rowHeight);
+
+          // Site
+          ctx.fillStyle = '#E4E4E7';
+          ctx.font = 'bold 12px Inter, system-ui, sans-serif';
+          ctx.fillText(getSiteName(c.site_id).slice(0, 14), 44, y + 33);
+
+          // Titular / Login
+          ctx.fillStyle = '#F4F4F5';
+          ctx.font = 'bold 13px Inter, system-ui, sans-serif';
+          ctx.fillText((c.nome_titular || '').slice(0, 32), 155, y + 25);
+          ctx.fillStyle = '#71717A';
+          ctx.font = '11px monospace';
+          ctx.fillText((c.login || '').slice(0, 40), 155, y + 42);
+
+          // Status
+          const statusText = c.pago ? 'PAGO' : 'PENDENTE';
+          ctx.fillStyle = c.pago ? '#10B981' : '#F59E0B';
+          ctx.font = 'bold 11px Inter, system-ui, sans-serif';
+          ctx.fillText(statusText, 495, y + 33);
+
+          // Total Sacado
+          ctx.fillStyle = '#E4E4E7';
+          ctx.font = 'bold 13px Inter, system-ui, sans-serif';
+          ctx.fillText(formatBRL(total), 610, y + 33);
+
+          // Comissão (Pago / Deve)
+          if (comissaoDevida > 0) {
+            ctx.fillStyle = '#F59E0B';
+            ctx.font = 'bold 12px Inter, system-ui, sans-serif';
+            ctx.fillText(`Deve: ${formatBRL(comissaoDevida)}`, 725, comissaoPaga > 0 ? y + 24 : y + 33);
+          } else {
+            ctx.fillStyle = '#10B981';
+            ctx.font = 'bold 12px Inter, system-ui, sans-serif';
+            ctx.fillText('Em dia', 725, comissaoPaga > 0 ? y + 24 : y + 33);
+          }
+
+          if (comissaoPaga > 0) {
+            ctx.fillStyle = '#10B981';
+            ctx.font = '11px Inter, system-ui, sans-serif';
+            ctx.fillText(`Pago: ${formatBRL(comissaoPaga)}`, 725, y + 41);
+          }
+
+          y += rowHeight;
+        });
+      }
+
+      // Footer
+      ctx.fillStyle = '#52525B';
+      ctx.font = '11px Inter, system-ui, sans-serif';
+      ctx.fillText('Jarvis — Controle de Contas • Regra de comissão: R$ 50,00 a cada R$ 1.000,00 sacados acumulados.', 28, height - 24);
+
+      // Download PNG
+      const link = document.createElement('a');
+      const isoDate = now.toISOString().slice(0, 10);
+      link.download = `relatorio-jarvis-${isoDate}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      showToast('Imagem do relatório baixada!', 'success');
+    }
+
     // =========================================================================
     // RENDERING
     // =========================================================================
@@ -1492,7 +1675,7 @@
       const idStr = String(c.id);
       const showPass = visiblePasswords.has(idStr);
       const siteName = getSiteName(c.site_id);
-      const { total: totalSacado, comissaoDevida } = getSaquesResumo(c.id);
+      const { total: totalSacado, comissaoPaga, comissaoDevida } = getSaquesResumo(c.id);
 
       const pagBadge = c.pago
         ? `<span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-[#10B981]">
@@ -1554,6 +1737,10 @@
               ? `<div class="text-[11px] font-medium tabular-nums text-[#F59E0B]">Deve: ${formatBRL(comissaoDevida)}</div>`
               : `<div class="text-[11px] tabular-nums text-[#10B981]">Comissão em dia</div>`
             }
+            ${comissaoPaga > 0
+              ? `<div class="text-[10px] tabular-nums text-zinc-500">Pago: ${formatBRL(comissaoPaga)}</div>`
+              : ''
+            }
           </td>
           <td class="py-3.5 px-4 align-top whitespace-nowrap">
             <div class="flex flex-col items-start gap-1.5">
@@ -1594,7 +1781,7 @@
       const idStr = String(c.id);
       const showPass = visiblePasswords.has(idStr);
       const siteName = getSiteName(c.site_id);
-      const { total: totalSacado, comissaoDevida } = getSaquesResumo(c.id);
+      const { total: totalSacado, comissaoPaga, comissaoDevida } = getSaquesResumo(c.id);
 
       const pagBadge = c.pago
         ? `<span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-[#10B981]">
@@ -1638,6 +1825,10 @@
               ${comissaoDevida > 0
                 ? `<div class="text-[10px] font-medium tabular-nums text-[#F59E0B]">Deve: ${formatBRL(comissaoDevida)}</div>`
                 : `<div class="text-[10px] tabular-nums text-[#10B981]">Em dia</div>`
+              }
+              ${comissaoPaga > 0
+                ? `<div class="text-[10px] tabular-nums text-zinc-500">Pago: ${formatBRL(comissaoPaga)}</div>`
+                : ''
               }
             </div>
           </div>
