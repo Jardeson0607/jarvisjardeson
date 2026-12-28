@@ -535,7 +535,7 @@
             <div class="text-[10px] uppercase tracking-wider text-zinc-500">Já pago (Marcos)</div>
             <div id="saques-comissao-paga" class="text-sm font-semibold tabular-nums text-[#10B981] mt-0.5">R$ 0,00</div>
           </div>
-          <div>
+          <div id="saques-falta-pagar-box" class="hidden">
             <div class="text-[10px] uppercase tracking-wider text-zinc-500">Falta pagar</div>
             <div id="saques-comissao-devida" class="text-sm font-semibold tabular-nums text-[#F59E0B] mt-0.5">R$ 0,00</div>
           </div>
@@ -913,15 +913,22 @@
       document.getElementById('saques-comissao-paga').textContent = formatBRL(comissaoPaga);
       document.getElementById('saques-comissao-devida').textContent = formatBRL(comissaoDevida);
 
+      const faltaPagarBox = document.getElementById('saques-falta-pagar-box');
+      if (total >= 1000 && comissaoDevida >= 50) {
+        faltaPagarBox.classList.remove('hidden');
+      } else {
+        faltaPagarBox.classList.add('hidden');
+      }
+
       const cicloInfo = document.getElementById('saques-ciclo-info');
-      if (comissaoDevida > 0) {
+      if (total >= 1000 && comissaoDevida > 0) {
         cicloInfo.innerHTML = `Marcos está devendo <span class="font-semibold text-[#F59E0B]">${formatBRL(comissaoDevida)}</span>. Restam <span class="font-medium text-zinc-200">${formatBRL(faltaProximo)}</span> em novos saques para o próximo R$ 50,00.`;
       } else {
         cicloInfo.innerHTML = `Acumulado atual: <span class="font-medium text-zinc-200">${formatBRL(resto)}</span>. Faltam <span class="font-medium text-zinc-200">${formatBRL(faltaProximo)}</span> para gerar os próximos R$ 50,00.`;
       }
 
       const btnConfirm = document.getElementById('btn-confirmar-comissao');
-      if (comissaoDevida >= 50) {
+      if (total >= 1000 && comissaoDevida >= 50) {
         btnConfirm.classList.remove('hidden');
         btnConfirm.textContent = `Confirmar que Marcos pagou R$ 50,00`;
       } else {
