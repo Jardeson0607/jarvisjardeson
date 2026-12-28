@@ -174,6 +174,25 @@
         <div class="h-6 w-6 rounded bg-zinc-100 text-zinc-950 flex items-center justify-center font-bold text-xs">
           J
         </div>
+        <div class="leading-tight">
+          <div class="text-sm font-semibold tracking-tight text-zinc-100">Jarvis</div>
+          <div class="text-[10px] text-zinc-500">Controle de Contas</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5">
+          <span id="status-dot-mobile" class="h-2 w-2 rounded-full bg-zinc-500 shrink-0"></span>
+          <span id="status-text-mobile" class="text-[11px] text-zinc-400">Conectando...</span>
+        </div>
+        <button
+          onclick="refreshAllData()"
+          class="p-1.5 rounded text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/70 transition-colors"
+          title="Atualizar dados"
+        >
+          <i id="refresh-icon-mobile" data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+        </button>
+      </div>
+    </div>
     <nav class="px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto">
       <button
         id="nav-ativas-mobile"
@@ -468,6 +487,27 @@
             class="w-full rounded-md border border-[#27272A] bg-[#09090B] px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:border-zinc-600 focus:outline-none resize-none"
           ></textarea>
         </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#27272A]">
+          <button
+            type="button"
+            onclick="closeContaModal()"
+            class="rounded-md border border-[#27272A] bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800 transition-colors"
+          >
+            Cancelar
+          </button>
+          <button
+            id="btn-save-conta"
+            type="submit"
+            class="rounded-md bg-zinc-100 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-white transition-colors"
+          >
+            Salvar conta
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: Registrar / Ver Saques da Conta -->
   <div id="modal-saques" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 backdrop-blur-[2px] p-4">
     <div class="w-full max-w-md rounded-lg border border-[#27272A] bg-[#111113] shadow-2xl overflow-hidden animate-fade-in">
@@ -889,6 +929,29 @@
       }
 
       const container = document.getElementById('saques-list');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="py-6 text-center text-[11px] text-zinc-500">Nenhum saque registrado ainda.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(s => `
+        <div class="px-3 py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-medium tabular-nums text-zinc-100">${formatBRL(s.valor)}</div>
+            <div class="text-[10px] text-zinc-500 tabular-nums">${formatDateTime(s.created_at)}</div>
+          </div>
+          <button
+            type="button"
+            onclick="requestDeleteSaque('${escapeHtml(s.id)}', '${escapeHtml(contaId)}')"
+            class="p-1.5 rounded text-zinc-500 hover:text-red-400 hover:bg-red-950/40 transition-colors"
+            title="Excluir saque"
+          >
+            <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
     function requestConfirmarComissao(contaIdOverride = null) {
       const contaId = contaIdOverride || document.getElementById('saque-conta-id').value;
       const conta = contas.find(c => String(c.id) === String(contaId));
@@ -978,6 +1041,66 @@
           } catch (err) {
             console.error(err);
             showToast(err.message || 'Erro ao excluir saque', 'error');
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // CRUD: SITES
+    // =========================================================================
+    async function handleCreateSite(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-site-name');
+      const nome = (input.value || '').trim();
+      const btn = document.getElementById('btn-add-site');
+      if (!nome) return;
+
+      btn.disabled = true;
+      try {
+        const { data, error } = await db
+          .from('sites')
+          .insert([{ nome }])
+          .select()
+          .single();
+        if (error) throw error;
+        sites.push(data);
+        sites.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+        input.value = '';
+        renderAll();
+        showToast('Site adicionado', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || 'Erro ao adicionar site', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function requestDeleteSite(siteId) {
+      const site = sites.find(s => String(s.id) === String(siteId));
+      if (!site) return;
+      const vinculados = contas.filter(c => String(c.site_id) === String(siteId)).length;
+
+      openConfirmModal({
+        title: 'Excluir site',
+        target: site.nome,
+        message: vinculados > 0
+          ? `Este site possui ${vinculados} conta(s) vinculada(s). Elas ficarão como "Sem site". Deseja excluir?`
+          : 'Tem certeza que deseja excluir este site?',
+        confirmLabel: 'Excluir site',
+        variant: 'danger',
+        icon: 'trash-2',
+        onConfirm: async () => {
+          try {
+            const { error } = await db.from('sites').delete().eq('id', siteId);
+            if (error) throw error;
+            sites = sites.filter(s => String(s.id) !== String(siteId));
+            renderAll();
+            showToast('Site excluído', 'default');
+          } catch (err) {
+            console.error(err);
+            showToast(err.message || 'Erro ao excluir site', 'error');
           }
         }
       });
