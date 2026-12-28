@@ -89,18 +89,56 @@
     </div>
 
     <nav class="flex-1 px-3 py-4 space-y-1">
+      <div class="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Contas</div>
       <button
-        id="nav-contas-desktop"
-        onclick="switchView('contas')"
+        id="nav-ativas-desktop"
+        onclick="switchView('ativas')"
         class="w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors bg-zinc-800/80 text-zinc-100"
       >
         <span class="flex items-center gap-2.5">
           <i data-lucide="layers" class="h-4 w-4 text-zinc-300"></i>
-          Contas
+          Ativas
         </span>
-        <span id="sidebar-count-contas" class="text-[11px] tabular-nums text-zinc-400">0</span>
+        <span id="sidebar-count-ativas" class="text-[11px] tabular-nums text-zinc-400">0</span>
       </button>
 
+      <button
+        id="nav-pendentes-desktop"
+        onclick="switchView('pendentes')"
+        class="w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900"
+      >
+        <span class="flex items-center gap-2.5">
+          <i data-lucide="clock" class="h-4 w-4 text-[#F59E0B]"></i>
+          Pendentes
+        </span>
+        <span id="sidebar-count-pendentes" class="text-[11px] tabular-nums text-[#F59E0B]">0</span>
+      </button>
+
+      <button
+        id="nav-pagas-desktop"
+        onclick="switchView('pagas')"
+        class="w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900"
+      >
+        <span class="flex items-center gap-2.5">
+          <i data-lucide="check-circle-2" class="h-4 w-4 text-[#10B981]"></i>
+          Pagas
+        </span>
+        <span id="sidebar-count-pagas" class="text-[11px] tabular-nums text-[#10B981]">0</span>
+      </button>
+
+      <button
+        id="nav-encerradas-desktop"
+        onclick="switchView('encerradas')"
+        class="w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900"
+      >
+        <span class="flex items-center gap-2.5">
+          <i data-lucide="archive" class="h-4 w-4 text-blue-400"></i>
+          Encerradas
+        </span>
+        <span id="sidebar-count-encerradas" class="text-[11px] tabular-nums text-blue-400">0</span>
+      </button>
+
+      <div class="pt-4 px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Cadastro</div>
       <button
         id="nav-sites-desktop"
         onclick="switchView('sites')"
@@ -136,39 +174,39 @@
         <div class="h-6 w-6 rounded bg-zinc-100 text-zinc-950 flex items-center justify-center font-bold text-xs">
           J
         </div>
-        <div class="leading-tight">
-          <span class="text-sm font-semibold text-zinc-100">Jarvis</span>
-          <span class="text-xs text-zinc-500 ml-1.5">Controle</span>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1.5">
-          <span id="status-dot-mobile" class="h-2 w-2 rounded-full bg-zinc-500"></span>
-          <span id="status-text-mobile" class="text-[11px] text-zinc-400">...</span>
-        </div>
-        <button
-          onclick="refreshAllData()"
-          class="p-2 rounded text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors"
-          title="Atualizar dados"
-        >
-          <i id="refresh-icon-mobile" data-lucide="refresh-cw" class="h-4 w-4"></i>
-        </button>
-      </div>
-    </div>
-
-    <nav class="px-4 pb-2.5 flex items-center gap-2">
+    <nav class="px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto">
       <button
-        id="nav-contas-mobile"
-        onclick="switchView('contas')"
-        class="flex-1 py-2 rounded-md text-xs font-medium bg-zinc-800 text-zinc-100 border border-zinc-700/60"
+        id="nav-ativas-mobile"
+        onclick="switchView('ativas')"
+        class="shrink-0 px-3 py-1.5 rounded-md text-xs font-medium bg-zinc-800 text-zinc-100 border border-zinc-700/60"
       >
-        Contas
+        Ativas
+      </button>
+      <button
+        id="nav-pendentes-mobile"
+        onclick="switchView('pendentes')"
+        class="shrink-0 px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 bg-zinc-900 border border-[#27272A]"
+      >
+        Pendentes
+      </button>
+      <button
+        id="nav-pagas-mobile"
+        onclick="switchView('pagas')"
+        class="shrink-0 px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 bg-zinc-900 border border-[#27272A]"
+      >
+        Pagas
+      </button>
+      <button
+        id="nav-encerradas-mobile"
+        onclick="switchView('encerradas')"
+        class="shrink-0 px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 bg-zinc-900 border border-[#27272A]"
+      >
+        Encerradas
       </button>
       <button
         id="nav-sites-mobile"
         onclick="switchView('sites')"
-        class="flex-1 py-2 rounded-md text-xs font-medium text-zinc-400 bg-zinc-900 border border-[#27272A]"
+        class="shrink-0 px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 bg-zinc-900 border border-[#27272A]"
       >
         Sites
       </button>
@@ -221,8 +259,8 @@
         <!-- Page Heading -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-lg font-semibold tracking-tight text-zinc-100">Contas fornecidas</h1>
-            <p class="text-xs text-zinc-500 mt-0.5">Controle de credenciais, pagamentos e encerramentos.</p>
+            <h1 id="contas-page-title" class="text-lg font-semibold tracking-tight text-zinc-100">Contas ativas</h1>
+            <p id="contas-page-subtitle" class="text-xs text-zinc-500 mt-0.5">Visualizando apenas contas com operações em andamento.</p>
           </div>
           <div class="flex items-center gap-2 w-full sm:w-auto">
             <button
@@ -243,99 +281,26 @@
           </div>
         </div>
 
-        <!-- 3-Column KPI Bar (SEM Total Depositado) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <!-- Pendentes -->
-          <div class="rounded-lg border border-[#27272A] bg-[#111113] p-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                <span class="h-2 w-2 rounded-full bg-[#F59E0B]"></span>
-                Pendentes
-              </div>
-              <span id="kpi-pendentes-count" class="text-lg font-semibold tabular-nums text-[#F59E0B]">0</span>
-            </div>
-            <div id="kpi-pendentes-valor" class="mt-2 text-xl font-semibold tabular-nums text-zinc-100">R$ 0,00</div>
-            <div class="mt-0.5 text-[11px] text-zinc-500">Valor a receber do Marcos</div>
+        <!-- Simplified Filter Bar (Search + Site only) -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="h-3.5 w-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="filter-search"
+              type="text"
+              oninput="renderContas()"
+              placeholder="Buscar por titular ou login..."
+              class="w-full rounded-md border border-[#27272A] bg-[#111113] pl-8 pr-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-zinc-600 focus:outline-none"
+            />
           </div>
-
-          <!-- Pagas -->
-          <div class="rounded-lg border border-[#27272A] bg-[#111113] p-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
-                Pagas
-              </div>
-              <span id="kpi-pagas-count" class="text-lg font-semibold tabular-nums text-[#10B981]">0</span>
-            </div>
-            <div id="kpi-pagas-valor" class="mt-2 text-xl font-semibold tabular-nums text-zinc-100">R$ 0,00</div>
-            <div class="mt-0.5 text-[11px] text-zinc-500">Valor já quitado</div>
-          </div>
-
-          <!-- Encerradas -->
-          <div class="rounded-lg border border-[#27272A] bg-[#111113] p-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                <span class="h-2 w-2 rounded-full bg-blue-500"></span>
-                Encerradas
-              </div>
-              <span id="kpi-encerradas-count" class="text-lg font-semibold tabular-nums text-blue-400">0</span>
-            </div>
-            <div id="kpi-ativas-sub" class="mt-2 text-xl font-semibold tabular-nums text-zinc-100">0 ativas</div>
-            <div class="mt-0.5 text-[11px] text-zinc-500">Operações finalizadas</div>
-          </div>
-        </div>
-
-        <!-- Filter Bar -->
-        <div class="rounded-lg border border-[#27272A] bg-[#111113] p-3 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
-            <!-- Search -->
-            <div class="relative lg:col-span-5">
-              <i data-lucide="search" class="h-3.5 w-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input
-                id="filter-search"
-                type="text"
-                oninput="renderContas()"
-                placeholder="Buscar por titular, login ou endereço..."
-                class="w-full rounded-md border border-[#27272A] bg-[#09090B] pl-8 pr-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-zinc-600 focus:outline-none"
-              />
-            </div>
-
-            <!-- Site Filter -->
-            <div class="lg:col-span-3">
-              <select
-                id="filter-site"
-                onchange="renderContas()"
-                class="w-full rounded-md border border-[#27272A] bg-[#09090B] px-3 py-2 text-xs text-zinc-200 focus:border-zinc-600 focus:outline-none"
-              >
-                <option value="">Todos os sites</option>
-              </select>
-            </div>
-
-            <!-- Pagamento Filter -->
-            <div class="lg:col-span-2">
-              <select
-                id="filter-pagamento"
-                onchange="renderContas()"
-                class="w-full rounded-md border border-[#27272A] bg-[#09090B] px-3 py-2 text-xs text-zinc-200 focus:border-zinc-600 focus:outline-none"
-              >
-                <option value="todas">Pgto: Todas</option>
-                <option value="pendentes">Pendentes</option>
-                <option value="pagas">Pagas</option>
-              </select>
-            </div>
-
-            <!-- Operação Filter -->
-            <div class="lg:col-span-2">
-              <select
-                id="filter-operacao"
-                onchange="renderContas()"
-                class="w-full rounded-md border border-[#27272A] bg-[#09090B] px-3 py-2 text-xs text-zinc-200 focus:border-zinc-600 focus:outline-none"
-              >
-                <option value="todas">Op.: Todas</option>
-                <option value="ativas">Ativas</option>
-                <option value="encerradas">Encerradas</option>
-              </select>
-            </div>
+          <div class="sm:w-52">
+            <select
+              id="filter-site"
+              onchange="renderContas()"
+              class="w-full rounded-md border border-[#27272A] bg-[#111113] px-3 py-2 text-xs text-zinc-200 focus:border-zinc-600 focus:outline-none"
+            >
+              <option value="">Todos os sites</option>
+            </select>
           </div>
         </div>
 
@@ -346,77 +311,33 @@
 
         <!-- Empty State -->
         <div id="contas-empty" class="hidden rounded-lg border border-[#27272A] bg-[#111113] py-14 px-4 text-center">
-          <p class="text-sm font-medium text-zinc-300">Nenhuma conta encontrada</p>
-          <p class="text-xs text-zinc-500 mt-1">Ajuste os filtros ou cadastre uma nova conta.</p>
+          <p class="text-sm font-medium text-zinc-300">Nenhuma conta nesta aba</p>
+          <p class="text-xs text-zinc-500 mt-1">Ajuste a busca ou troque de aba no menu.</p>
         </div>
 
-        <!-- Contas Grouped Container -->
-        <div id="contas-content" class="hidden space-y-6">
-          <!-- Section: Ativas -->
-          <div id="section-ativas" class="space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Contas ativas</h2>
-                <span id="count-ativas-badge" class="rounded bg-zinc-800 px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-zinc-300">0</span>
-              </div>
+        <!-- Single Clean Contas List -->
+        <div id="contas-content" class="hidden">
+          <!-- Desktop Table -->
+          <div class="hidden lg:block rounded-lg border border-[#27272A] bg-[#111113] overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#27272A] bg-zinc-900/70 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                    <th class="py-2.5 px-4">Site</th>
+                    <th class="py-2.5 px-4">Titular</th>
+                    <th class="py-2.5 px-4">Credenciais</th>
+                    <th class="py-2.5 px-4 text-right">Saques / Comissão</th>
+                    <th class="py-2.5 px-4">Status</th>
+                    <th class="py-2.5 px-4 text-right">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-contas" class="divide-y divide-[#27272A] text-xs"></tbody>
+              </table>
             </div>
-
-            <!-- Desktop Table Ativas -->
-            <div class="hidden lg:block rounded-lg border border-[#27272A] bg-[#111113] overflow-hidden">
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr class="border-b border-[#27272A] bg-zinc-900/70 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-                      <th class="py-2.5 px-4">Site</th>
-                      <th class="py-2.5 px-4">Titular & Endereço</th>
-                      <th class="py-2.5 px-4">Credenciais</th>
-                      <th class="py-2.5 px-4 text-right">Valor</th>
-                      <th class="py-2.5 px-4">Status</th>
-                      <th class="py-2.5 px-4 text-right">Ações</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-ativas" class="divide-y divide-[#27272A] text-xs"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Mobile / Tablet Cards Ativas -->
-            <div id="cards-ativas" class="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
           </div>
 
-          <!-- Section: Encerradas -->
-          <div id="section-encerradas" class="space-y-3">
-            <div class="flex items-center justify-between pt-2 border-t border-[#27272A]/70">
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-slate-500"></span>
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Contas encerradas</h2>
-                <span id="count-encerradas-badge" class="rounded bg-zinc-800/80 px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-zinc-400">0</span>
-              </div>
-            </div>
-
-            <!-- Desktop Table Encerradas -->
-            <div class="hidden lg:block rounded-lg border border-[#27272A] bg-[#0D0D0F] overflow-hidden">
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr class="border-b border-[#27272A] bg-zinc-900/50 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-                      <th class="py-2.5 px-4">Site</th>
-                      <th class="py-2.5 px-4">Titular & Endereço</th>
-                      <th class="py-2.5 px-4">Credenciais</th>
-                      <th class="py-2.5 px-4 text-right">Valor</th>
-                      <th class="py-2.5 px-4">Status</th>
-                      <th class="py-2.5 px-4 text-right">Ações</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-encerradas" class="divide-y divide-[#27272A]/80 text-xs"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Mobile / Tablet Cards Encerradas -->
-            <div id="cards-encerradas" class="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-          </div>
+          <!-- Mobile / Tablet Cards -->
+          <div id="cards-contas" class="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
         </div>
       </section>
 
@@ -526,27 +447,16 @@
             />
           </div>
           <div>
-            <label for="conta-valor" class="block text-[11px] font-medium text-zinc-400 mb-1">Valor depositado (R$) *</label>
+            <label for="conta-valor" class="block text-[11px] font-medium text-zinc-400 mb-1">Valor depositado (R$)</label>
             <input
               id="conta-valor"
               type="number"
               step="0.01"
               min="0"
-              required
-              placeholder="1000.00"
+              placeholder="0.00"
               class="w-full rounded-md border border-[#27272A] bg-[#09090B] px-3 py-2 text-xs tabular-nums text-zinc-100 placeholder-zinc-600 focus:border-zinc-600 focus:outline-none"
             />
           </div>
-        </div>
-
-        <div>
-          <label for="conta-endereco" class="block text-[11px] font-medium text-zinc-400 mb-1">Endereço</label>
-          <input
-            id="conta-endereco"
-            type="text"
-            placeholder="Ex: Senador Pompeu, CE"
-            class="w-full rounded-md border border-[#27272A] bg-[#09090B] px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:border-zinc-600 focus:outline-none"
-          />
         </div>
 
         <div>
@@ -558,24 +468,72 @@
             class="w-full rounded-md border border-[#27272A] bg-[#09090B] px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:border-zinc-600 focus:outline-none resize-none"
           ></textarea>
         </div>
-
-        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#27272A]">
-          <button
-            type="button"
-            onclick="closeContaModal()"
-            class="rounded-md border border-[#27272A] bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800 transition-colors"
-          >
-            Cancelar
-          </button>
-          <button
-            id="btn-save-conta"
-            type="submit"
-            class="rounded-md bg-zinc-100 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-white disabled:opacity-50 transition-colors"
-          >
-            Salvar conta
-          </button>
+  <!-- MODAL: Registrar / Ver Saques da Conta -->
+  <div id="modal-saques" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 backdrop-blur-[2px] p-4">
+    <div class="w-full max-w-md rounded-lg border border-[#27272A] bg-[#111113] shadow-2xl overflow-hidden animate-fade-in">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#27272A]">
+        <div class="min-w-0">
+          <h2 class="text-sm font-semibold text-zinc-100">Saques da conta</h2>
+          <p id="modal-saques-subtitle" class="text-[11px] text-zinc-500 truncate mt-0.5"></p>
         </div>
-      </form>
+        <button onclick="closeSaquesModal()" class="p-1 rounded text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800 transition-colors">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-2.5 rounded-md border border-[#27272A] bg-[#09090B] p-3">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-zinc-500">Total sacado</div>
+            <div id="saques-total-valor" class="text-sm font-semibold tabular-nums text-zinc-100 mt-0.5">R$ 0,00</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-zinc-500">Comissão gerada</div>
+            <div id="saques-comissao-valor" class="text-sm font-semibold tabular-nums text-zinc-300 mt-0.5">R$ 0,00</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-zinc-500">Já pago (Marcos)</div>
+            <div id="saques-comissao-paga" class="text-sm font-semibold tabular-nums text-[#10B981] mt-0.5">R$ 0,00</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-zinc-500">Falta pagar</div>
+            <div id="saques-comissao-devida" class="text-sm font-semibold tabular-nums text-[#F59E0B] mt-0.5">R$ 0,00</div>
+          </div>
+        </div>
+
+        <div id="saques-ciclo-info" class="rounded-md border border-[#27272A] bg-zinc-900/60 px-3 py-2 text-[11px] text-zinc-400"></div>
+
+        <button
+          id="btn-confirmar-comissao"
+          type="button"
+          onclick="requestConfirmarComissao()"
+          class="hidden w-full rounded-md border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-semibold text-[#F59E0B] hover:bg-amber-500/25 transition-colors"
+        >
+          Confirmar que Marcos pagou R$ 50,00
+        </button>
+
+        <form onsubmit="handleAddSaque(event)" class="flex gap-2">
+          <input type="hidden" id="saque-conta-id" />
+          <input
+            id="saque-valor"
+            type="number"
+            step="0.01"
+            min="0.01"
+            required
+            placeholder="Valor do saque (ex: 700)"
+            class="flex-1 rounded-md border border-[#27272A] bg-[#09090B] px-3 py-2 text-xs tabular-nums text-zinc-100 placeholder-zinc-600 focus:border-zinc-600 focus:outline-none"
+          />
+          <button
+            id="btn-add-saque"
+            type="submit"
+            class="rounded-md bg-zinc-100 px-3.5 py-2 text-xs font-semibold text-zinc-950 hover:bg-white transition-colors shrink-0"
+          >
+            + Lançar
+          </button>
+        </form>
+
+        <div class="max-h-56 overflow-y-auto rounded-md border border-[#27272A] bg-[#09090B] divide-y divide-[#27272A]" id="saques-list"></div>
+      </div>
     </div>
   </div>
 
@@ -626,6 +584,8 @@
     // =========================================================================
     let sites = [];
     let contas = [];
+    let saques = [];
+    let activeTab = 'ativas';
     let hasEncerradaColumn = true;
     const visiblePasswords = new Set();
     let confirmCallback = null;
@@ -836,9 +796,10 @@
       rMobile?.classList.add('animate-spin');
 
       try {
-        const [sitesRes, contasRes] = await Promise.all([
+        const [sitesRes, contasRes, saquesRes] = await Promise.all([
           db.from('sites').select('*').order('nome', { ascending: true }),
-          db.from('contas').select('*').order('created_at', { ascending: false })
+          db.from('contas').select('*').order('created_at', { ascending: false }),
+          db.from('saques').select('*').order('created_at', { ascending: false })
         ]);
 
         if (sitesRes.error) throw sitesRes.error;
@@ -850,6 +811,7 @@
           encerrada: Boolean(c.encerrada),
           encerrada_em: c.encerrada_em || null
         }));
+        saques = saquesRes.error ? [] : (saquesRes.data || []);
 
         // Detect if encerrada column exists when rows are returned
         if (contasRes.data && contasRes.data.length > 0) {
@@ -868,63 +830,154 @@
       }
     }
 
-    // =========================================================================
-    // CRUD: SITES
-    // =========================================================================
-    async function handleCreateSite(e) {
+    function getContaSaques(contaId) {
+      return saques.filter(s => String(s.conta_id) === String(contaId));
+    }
+
+    function getSaquesResumo(contaId) {
+      const list = getContaSaques(contaId);
+      const conta = contas.find(c => String(c.id) === String(contaId));
+      const total = list.reduce((acc, s) => acc + (Number(s.valor) || 0), 0);
+      const faixas = Math.floor(total / 1000);
+      const comissao = faixas * 50;
+      const comissaoPaga = Number(conta?.comissao_paga) || 0;
+      const comissaoDevida = Math.max(0, comissao - comissaoPaga);
+      const resto = total % 1000;
+      const faltaProximo = 1000 - resto;
+      return { list, total, faixas, comissao, comissaoPaga, comissaoDevida, resto, faltaProximo };
+    }
+
+    function openSaquesModal(contaId) {
+      const conta = contas.find(c => String(c.id) === String(contaId));
+      if (!conta) return;
+      document.getElementById('saque-conta-id').value = conta.id;
+      document.getElementById('modal-saques-subtitle').textContent = `${getSiteName(conta.site_id)} • ${conta.nome_titular} (${conta.login})`;
+      document.getElementById('saque-valor').value = '';
+      renderSaquesModalList(conta.id);
+      const modal = document.getElementById('modal-saques');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeSaquesModal() {
+      const modal = document.getElementById('modal-saques');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderSaquesModalList(contaId) {
+      const { list, total, comissao, comissaoPaga, comissaoDevida, resto, faltaProximo } = getSaquesResumo(contaId);
+      document.getElementById('saques-total-valor').textContent = formatBRL(total);
+      document.getElementById('saques-comissao-valor').textContent = formatBRL(comissao);
+      document.getElementById('saques-comissao-paga').textContent = formatBRL(comissaoPaga);
+      document.getElementById('saques-comissao-devida').textContent = formatBRL(comissaoDevida);
+
+      const cicloInfo = document.getElementById('saques-ciclo-info');
+      if (comissaoDevida > 0) {
+        cicloInfo.innerHTML = `Marcos está devendo <span class="font-semibold text-[#F59E0B]">${formatBRL(comissaoDevida)}</span>. Restam <span class="font-medium text-zinc-200">${formatBRL(faltaProximo)}</span> em novos saques para o próximo R$ 50,00.`;
+      } else {
+        cicloInfo.innerHTML = `Acumulado atual: <span class="font-medium text-zinc-200">${formatBRL(resto)}</span>. Faltam <span class="font-medium text-zinc-200">${formatBRL(faltaProximo)}</span> para gerar os próximos R$ 50,00.`;
+      }
+
+      const btnConfirm = document.getElementById('btn-confirmar-comissao');
+      if (comissaoDevida >= 50) {
+        btnConfirm.classList.remove('hidden');
+        btnConfirm.textContent = `Confirmar que Marcos pagou R$ 50,00`;
+      } else {
+        btnConfirm.classList.add('hidden');
+      }
+
+      const container = document.getElementById('saques-list');
+    function requestConfirmarComissao(contaIdOverride = null) {
+      const contaId = contaIdOverride || document.getElementById('saque-conta-id').value;
+      const conta = contas.find(c => String(c.id) === String(contaId));
+      if (!conta) return;
+      const { comissaoPaga, comissaoDevida } = getSaquesResumo(contaId);
+      if (comissaoDevida < 50) return;
+
+      openConfirmModal({
+        title: 'Confirmar pagamento de R$ 50,00',
+        target: `${getSiteName(conta.site_id)} • ${conta.nome_titular} (${conta.login})`,
+        message: 'Confirmar que o Marcos já pagou R$ 50,00 referente a 1k de saque? O valor será abatido da dívida e o saldo excedente continuará contando para o próximo 1k.',
+        confirmLabel: 'Confirmar R$ 50 pago',
+        variant: 'success',
+        icon: 'check-circle-2',
+        onConfirm: async () => {
+          const nextComissaoPaga = comissaoPaga + 50;
+          try {
+            const { data, error } = await db
+              .from('contas')
+              .update({ comissao_paga: nextComissaoPaga })
+              .eq('id', contaId)
+              .select()
+              .single();
+            if (error) throw error;
+            const idx = contas.findIndex(c => String(c.id) === String(contaId));
+            if (idx !== -1) contas[idx] = { ...contas[idx], ...data };
+            if (document.getElementById('saque-conta-id').value === String(contaId)) {
+              renderSaquesModalList(contaId);
+            }
+            renderContas();
+            lucide.createIcons();
+            showToast('Pagamento de R$ 50,00 confirmado!', 'success');
+          } catch (err) {
+            console.error(err);
+            showToast(err.message || 'Erro ao confirmar. Rode o SQL da coluna "comissao_paga".', 'error');
+          }
+        }
+      });
+    }
+
+    async function handleAddSaque(e) {
       e.preventDefault();
-      const input = document.getElementById('new-site-name');
-      const btn = document.getElementById('btn-add-site');
-      const nome = input.value.trim();
-      if (!nome) return;
+      const conta_id = document.getElementById('saque-conta-id').value;
+      const valorInput = document.getElementById('saque-valor');
+      const valor = parseFloat(valorInput.value);
+      const btn = document.getElementById('btn-add-saque');
+      if (!conta_id || !valor || valor <= 0) return;
 
       btn.disabled = true;
       try {
         const { data, error } = await db
-          .from('sites')
-          .insert([{ nome }])
+          .from('saques')
+          .insert([{ conta_id, valor }])
           .select()
           .single();
-
         if (error) throw error;
-        sites.push(data);
-        sites.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-        input.value = '';
-        showToast(`Site "${nome}" adicionado`, 'success');
-        renderAll();
+        saques.unshift(data);
+        valorInput.value = '';
+        renderSaquesModalList(conta_id);
+        renderContas();
+        lucide.createIcons();
+        showToast(`Saque de ${formatBRL(valor)} registrado`, 'success');
       } catch (err) {
         console.error(err);
-        showToast(err.message || 'Erro ao adicionar site', 'error');
+        showToast(err.message || 'Erro ao registrar saque. Verifique a tabela "saques".', 'error');
       } finally {
         btn.disabled = false;
       }
     }
 
-    function requestDeleteSite(siteId) {
-      const site = sites.find(s => String(s.id) === String(siteId));
-      if (!site) return;
-      const count = contas.filter(c => String(c.site_id) === String(siteId)).length;
-      const msg = count > 0
-        ? `Este site possui ${count} conta(s) vinculada(s). Elas ficarão sem site associado se você excluir.`
-        : 'Tem certeza que deseja excluir este site permanentemente?';
-
+    function requestDeleteSaque(saqueId, contaId) {
       openConfirmModal({
-        title: 'Excluir site',
-        target: site.nome,
-        message: msg,
-        confirmLabel: 'Excluir site',
+        title: 'Excluir saque',
+        message: 'Tem certeza que deseja remover este lançamento de saque?',
+        confirmLabel: 'Excluir',
         variant: 'danger',
         icon: 'trash-2',
         onConfirm: async () => {
           try {
-            const { error } = await db.from('sites').delete().eq('id', siteId);
+            const { error } = await db.from('saques').delete().eq('id', saqueId);
             if (error) throw error;
-            sites = sites.filter(s => String(s.id) !== String(siteId));
-            showToast('Site excluído', 'default');
-            renderAll();
+            saques = saques.filter(s => String(s.id) !== String(saqueId));
+            renderSaquesModalList(contaId);
+            renderContas();
+            lucide.createIcons();
+            showToast('Saque removido', 'default');
           } catch (err) {
             console.error(err);
-            showToast(err.message || 'Erro ao excluir site', 'error');
+            showToast(err.message || 'Erro ao excluir saque', 'error');
           }
         }
       });
@@ -941,7 +994,6 @@
       const login = document.getElementById('conta-login').value.trim();
       const senha = document.getElementById('conta-senha').value;
       const valor_depositado = parseFloat(document.getElementById('conta-valor').value) || 0;
-      const endereco = document.getElementById('conta-endereco').value.trim() || null;
       const observacao = document.getElementById('conta-obs').value.trim() || null;
 
       if (!site_id) {
@@ -951,7 +1003,7 @@
 
       if (id) {
         // Edição sempre pede confirmação de segurança
-        const payload = { site_id, nome_titular, login, senha, valor_depositado, endereco, observacao };
+        const payload = { site_id, nome_titular, login, senha, valor_depositado, observacao };
         openConfirmModal({
           title: 'Confirmar alteração da conta',
           target: `${getSiteName(site_id)} • ${nome_titular} (${login})`,
@@ -969,7 +1021,6 @@
           login,
           senha,
           valor_depositado,
-          endereco,
           observacao,
           pago: false,
           pago_em: null
@@ -1203,15 +1254,14 @@
     function getFilteredContas() {
       const q = (document.getElementById('filter-search').value || '').trim().toLowerCase();
       const siteId = document.getElementById('filter-site').value;
-      const pagFilter = document.getElementById('filter-pagamento').value;
-      const opFilter = document.getElementById('filter-operacao').value;
 
       return contas.filter(c => {
+        if (activeTab === 'ativas' && c.encerrada) return false;
+        if (activeTab === 'pendentes' && c.pago) return false;
+        if (activeTab === 'pagas' && !c.pago) return false;
+        if (activeTab === 'encerradas' && !c.encerrada) return false;
+
         if (siteId && String(c.site_id) !== String(siteId)) return false;
-        if (pagFilter === 'pagas' && !c.pago) return false;
-        if (pagFilter === 'pendentes' && c.pago) return false;
-        if (opFilter === 'ativas' && c.encerrada) return false;
-        if (opFilter === 'encerradas' && !c.encerrada) return false;
         if (q) {
           const hay = `${c.nome_titular || ''} ${c.login || ''} ${c.endereco || ''} ${c.observacao || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1268,15 +1318,11 @@
       const encerradasCount = contas.filter(c => c.encerrada).length;
       const ativasCount = contas.length - encerradasCount;
 
-      const pluralConta = (n) => `${n} ${n === 1 ? 'conta' : 'contas'}`;
-
-      document.getElementById('sidebar-count-contas').textContent = contas.length;
+      document.getElementById('sidebar-count-ativas').textContent = ativasCount;
+      document.getElementById('sidebar-count-pendentes').textContent = pendCount;
+      document.getElementById('sidebar-count-pagas').textContent = pagasCount;
+      document.getElementById('sidebar-count-encerradas').textContent = encerradasCount;
       document.getElementById('sidebar-count-sites').textContent = sites.length;
-
-      document.getElementById('kpi-pendentes-count').textContent = pluralConta(pendCount);
-      document.getElementById('kpi-pagas-count').textContent = pluralConta(pagasCount);
-      document.getElementById('kpi-encerradas-count').textContent = pluralConta(encerradasCount);
-      document.getElementById('kpi-ativas-sub').textContent = `${ativasCount} ${ativasCount === 1 ? 'ativa' : 'ativas'}`;
     }
 
     function populateSiteSelects() {
@@ -1309,6 +1355,7 @@
       const idStr = String(c.id);
       const showPass = visiblePasswords.has(idStr);
       const siteName = getSiteName(c.site_id);
+      const { total: totalSacado, comissaoDevida } = getSaquesResumo(c.id);
 
       const pagBadge = c.pago
         ? `<span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-[#10B981]">
@@ -1345,7 +1392,6 @@
           </td>
           <td class="py-3.5 px-4 align-top">
             <div class="font-medium text-zinc-100">${escapeHtml(c.nome_titular)}</div>
-            ${c.endereco ? `<div class="text-[11px] text-zinc-500 mt-0.5 truncate max-w-[200px]" title="${escapeHtml(c.endereco)}">${escapeHtml(c.endereco)}</div>` : ''}
             ${c.observacao ? `<div class="text-[11px] text-zinc-400/90 mt-1 truncate max-w-[200px]" title="${escapeHtml(c.observacao)}">${escapeHtml(c.observacao)}</div>` : ''}
           </td>
           <td class="py-3.5 px-4 align-top">
@@ -1365,8 +1411,12 @@
               </button>
             </div>
           </td>
-          <td class="py-3.5 px-4 whitespace-nowrap text-right align-top font-semibold tabular-nums text-zinc-100">
-            ${formatBRL(c.valor_depositado)}
+          <td class="py-3.5 px-4 whitespace-nowrap text-right align-top">
+            <div class="font-semibold tabular-nums text-zinc-100">${formatBRL(totalSacado)}</div>
+            ${comissaoDevida > 0
+              ? `<div class="text-[11px] font-medium tabular-nums text-[#F59E0B]">Deve: ${formatBRL(comissaoDevida)}</div>`
+              : `<div class="text-[11px] tabular-nums text-[#10B981]">Comissão em dia</div>`
+            }
           </td>
           <td class="py-3.5 px-4 align-top whitespace-nowrap">
             <div class="flex flex-col items-start gap-1.5">
@@ -1382,6 +1432,9 @@
           </td>
           <td class="py-3.5 px-4 whitespace-nowrap text-right align-top">
             <div class="inline-flex items-center gap-1.5">
+              <button onclick="openSaquesModal('${escapeHtml(idStr)}')" class="rounded border border-[#27272A] bg-zinc-900 px-2 py-1 text-[11px] font-medium text-zinc-200 hover:bg-zinc-800 transition-colors">
+                Saques
+              </button>
               <button onclick="requestTogglePago('${escapeHtml(idStr)}')" class="rounded border px-2 py-1 text-[11px] font-medium transition-colors ${payBtnClass}">
                 ${payBtnLabel}
               </button>
@@ -1404,6 +1457,7 @@
       const idStr = String(c.id);
       const showPass = visiblePasswords.has(idStr);
       const siteName = getSiteName(c.site_id);
+      const { total: totalSacado, comissaoDevida } = getSaquesResumo(c.id);
 
       const pagBadge = c.pago
         ? `<span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-[#10B981]">
@@ -1433,18 +1487,21 @@
 
       return `
         <article class="rounded-lg border border-[#27272A] ${c.encerrada ? 'bg-[#0D0D0F] opacity-90' : 'bg-[#111113]'} p-4 space-y-3.5">
-          <!-- Header: Site + Titular + Valor -->
+          <!-- Header: Site + Titular + Saques -->
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0 space-y-1">
               <span class="inline-flex items-center rounded-md border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-200">
                 ${escapeHtml(siteName)}
               </span>
               <h3 class="text-sm font-semibold text-zinc-100 leading-snug break-words">${escapeHtml(c.nome_titular)}</h3>
-              ${c.endereco ? `<p class="text-[11px] text-zinc-500">${escapeHtml(c.endereco)}</p>` : ''}
             </div>
             <div class="text-right shrink-0">
-              <div class="text-[10px] uppercase tracking-wider text-zinc-500">Valor</div>
-              <div class="text-sm font-semibold tabular-nums text-zinc-100 mt-0.5">${formatBRL(c.valor_depositado)}</div>
+              <div class="text-[10px] uppercase tracking-wider text-zinc-500">Sacado</div>
+              <div class="text-sm font-semibold tabular-nums text-zinc-100 mt-0.5">${formatBRL(totalSacado)}</div>
+              ${comissaoDevida > 0
+                ? `<div class="text-[10px] font-medium tabular-nums text-[#F59E0B]">Deve: ${formatBRL(comissaoDevida)}</div>`
+                : `<div class="text-[10px] tabular-nums text-[#10B981]">Em dia</div>`
+              }
             </div>
           </div>
 
@@ -1483,6 +1540,14 @@
 
           <!-- Actions Grid (touch-friendly) -->
           <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="openSaquesModal('${escapeHtml(idStr)}')" class="col-span-2 rounded-md border border-[#27272A] bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-100 hover:bg-zinc-800 transition-colors">
+              Registrar / ver saques (${formatBRL(totalSacado)})
+            </button>
+            ${comissaoDevida >= 50 ? `
+            <button onclick="requestConfirmarComissao('${escapeHtml(idStr)}')" class="col-span-2 rounded-md border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-semibold text-[#F59E0B] hover:bg-amber-500/25 transition-colors">
+              Confirmar pgto R$ 50,00 (Deve ${formatBRL(comissaoDevida)})
+            </button>
+            ` : ''}
             <button onclick="requestTogglePago('${escapeHtml(idStr)}')" class="rounded-md border px-3 py-2 text-xs font-medium ${payBtnClass} transition-colors">
               ${payBtnLabel}
             </button>
@@ -1514,30 +1579,8 @@
       empty.classList.add('hidden');
       content.classList.remove('hidden');
 
-      const ativas = filtered.filter(c => !c.encerrada);
-      const encerradas = filtered.filter(c => c.encerrada);
-
-      const secAtivas = document.getElementById('section-ativas');
-      const secEncerradas = document.getElementById('section-encerradas');
-
-      document.getElementById('count-ativas-badge').textContent = ativas.length;
-      document.getElementById('count-encerradas-badge').textContent = encerradas.length;
-
-      if (ativas.length > 0) {
-        secAtivas.classList.remove('hidden');
-        document.getElementById('tbody-ativas').innerHTML = ativas.map(buildDesktopRow).join('');
-        document.getElementById('cards-ativas').innerHTML = ativas.map(buildMobileCard).join('');
-      } else {
-        secAtivas.classList.add('hidden');
-      }
-
-      if (encerradas.length > 0) {
-        secEncerradas.classList.remove('hidden');
-        document.getElementById('tbody-encerradas').innerHTML = encerradas.map(buildDesktopRow).join('');
-        document.getElementById('cards-encerradas').innerHTML = encerradas.map(buildMobileCard).join('');
-      } else {
-        secEncerradas.classList.add('hidden');
-      }
+      document.getElementById('tbody-contas').innerHTML = filtered.map(buildDesktopRow).join('');
+      document.getElementById('cards-contas').innerHTML = filtered.map(buildMobileCard).join('');
     }
 
     function renderSites() {
@@ -1572,31 +1615,48 @@
     }
 
     // =========================================================================
-    // NAVIGATION
+    // NAVIGATION (ABAS)
     // =========================================================================
+    const TAB_META = {
+      ativas: { title: 'Contas ativas', subtitle: 'Visualizando apenas contas com operações em andamento.' },
+      pendentes: { title: 'Contas pendentes', subtitle: 'Contas que ainda não foram marcadas como pagas.' },
+      pagas: { title: 'Contas pagas', subtitle: 'Histórico das contas já marcadas como pagas.' },
+      encerradas: { title: 'Contas encerradas', subtitle: 'Contas com todas as operações finalizadas.' }
+    };
+
     function switchView(view) {
       const vContas = document.getElementById('view-contas');
       const vSites = document.getElementById('view-sites');
 
-      const dContas = document.getElementById('nav-contas-desktop');
-      const dSites = document.getElementById('nav-sites-desktop');
-      const mContas = document.getElementById('nav-contas-mobile');
-      const mSites = document.getElementById('nav-sites-mobile');
+      const tabs = ['ativas', 'pendentes', 'pagas', 'encerradas', 'sites'];
+      tabs.forEach(t => {
+        const dBtn = document.getElementById(`nav-${t}-desktop`);
+        const mBtn = document.getElementById(`nav-${t}-mobile`);
+        const isActive = t === view;
 
-      if (view === 'contas') {
-        vContas.classList.remove('hidden');
-        vSites.classList.add('hidden');
-        dContas.className = 'w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors bg-zinc-800/80 text-zinc-100';
-        dSites.className = 'w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900';
-        mContas.className = 'flex-1 py-2 rounded-md text-xs font-medium bg-zinc-800 text-zinc-100 border border-zinc-700/60';
-        mSites.className = 'flex-1 py-2 rounded-md text-xs font-medium text-zinc-400 bg-zinc-900 border border-[#27272A]';
-      } else {
+        if (dBtn) {
+          dBtn.className = isActive
+            ? 'w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors bg-zinc-800/80 text-zinc-100'
+            : 'w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900';
+        }
+        if (mBtn) {
+          mBtn.className = isActive
+            ? 'shrink-0 px-3 py-1.5 rounded-md text-xs font-medium bg-zinc-800 text-zinc-100 border border-zinc-700/60'
+            : 'shrink-0 px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 bg-zinc-900 border border-[#27272A]';
+        }
+      });
+
+      if (view === 'sites') {
         vContas.classList.add('hidden');
         vSites.classList.remove('hidden');
-        dSites.className = 'w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors bg-zinc-800/80 text-zinc-100';
-        dContas.className = 'w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900';
-        mSites.className = 'flex-1 py-2 rounded-md text-xs font-medium bg-zinc-800 text-zinc-100 border border-zinc-700/60';
-        mContas.className = 'flex-1 py-2 rounded-md text-xs font-medium text-zinc-400 bg-zinc-900 border border-[#27272A]';
+      } else {
+        activeTab = view;
+        vSites.classList.add('hidden');
+        vContas.classList.remove('hidden');
+        const meta = TAB_META[view] || TAB_META.ativas;
+        document.getElementById('contas-page-title').textContent = meta.title;
+        document.getElementById('contas-page-subtitle').textContent = meta.subtitle;
+        renderContas();
       }
       lucide.createIcons();
     }
@@ -1621,7 +1681,6 @@
         document.getElementById('conta-login').value = c.login || '';
         document.getElementById('conta-senha').value = c.senha || '';
         document.getElementById('conta-valor').value = c.valor_depositado ?? '';
-        document.getElementById('conta-endereco').value = c.endereco || '';
         document.getElementById('conta-obs').value = c.observacao || '';
       } else {
         title.textContent = 'Nova conta';
@@ -1631,7 +1690,6 @@
         document.getElementById('conta-login').value = '';
         document.getElementById('conta-senha').value = '';
         document.getElementById('conta-valor').value = '';
-        document.getElementById('conta-endereco').value = '';
         document.getElementById('conta-obs').value = '';
       }
 
